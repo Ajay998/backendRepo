@@ -14,12 +14,13 @@ class Module(BaseModel):
 class Student(BaseModel):
     id: uuid.UUID
     name: str
-    date_of_birth: date = Field(default_factory=lambda: datetime.today().date()) # Default to today's date
+    date_of_birth: date = Field(default_factory=lambda: datetime.today().date()) # Default to today's date.. default_factory used to avoid mutable default argument issue
     GPA: float = Field(default=0.0, ge=0.0, le=4.0) # GPA between 0.0 and 4.0
     course: Union[str, None] = None
     department: DepartmentEnum
     fees_paid: bool
-    modules: list[Module] = []
+    modules: list[Module] = Field(default=[], max_items=10) # max_items = 10 .. list contains at most 10 items
+
 
     @field_validator('date_of_birth')
     @classmethod
